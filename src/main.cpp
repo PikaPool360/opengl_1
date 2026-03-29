@@ -68,6 +68,17 @@ int main()
         cout << "ERROR::SHADER::VERTEX::COMPILATION_FAILED\n" << infoLog << endl;
     }
 
+    const char * fragmentShaderSource = "#version 460 core\n"
+    "out vec4 FragColor;\n"
+    "void main() \n"
+    "FragColor = vec4(1.0f, 0.5f, 0.2f, 1.0f);"
+    "}";
+
+    unsigned int fragmentShader;
+    fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+    glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+    glCompileShader(fragmentShader);
+
 
     while (!glfwWindowShouldClose(window)) {
 
