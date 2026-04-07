@@ -12,6 +12,7 @@ endif()
 set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build all libs static" FORCE)
 
 add_subdirectory("thirdparty/glfw")
+add_subdirectory("thirdparty/stb_image")
 
 add_library(glad OBJECT "thirdparty/glad/src/gl.c")
 target_include_directories(glad PUBLIC "thirdparty/glad/include")
@@ -30,6 +31,7 @@ target_link_libraries(opengl_1
         PRIVATE
         glad
         glfw
+        stb_image
 )
 
 if(CMAKE_BUILD_TYPE STREQUAL "Release")
