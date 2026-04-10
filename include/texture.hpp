@@ -4,9 +4,9 @@
 
 class Texture {
     public:
-    unsigned int ID;
+    unsigned int ID{};
 
-    Texture(std::string path, GLenum filter, GLenum wrap);
+    Texture(char path, GLint filter, GLint wrap);
 
     void bind(int slot);
     void unbind();
