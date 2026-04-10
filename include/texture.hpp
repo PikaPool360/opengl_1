@@ -6,7 +6,7 @@ class Texture {
     public:
     unsigned int ID{};
 
-    Texture(char path, GLint filter, GLint wrap);
+    Texture(const char* path, GLenum filter, GLenum wrap);
 
     void bind(int slot) const;
     static void unbind();

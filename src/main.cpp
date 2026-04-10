@@ -2,8 +2,7 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include<shader.hpp>
-#define STB_IMAGE_IMPLEMENTATION
-#include "stb_image/stb_image.h"
+#include "texture.hpp"
 
 using namespace std;
 
@@ -101,46 +100,8 @@ int main()
 
 #pragma region Textures
 
-    unsigned int texture1, texture2;
-    glGenTextures(1, &texture1);
-    glGenTextures(1, &texture2);
-    glBindTexture(GL_TEXTURE_2D, texture1);
-
-    // set the texture wrapping/filtering options (on the currently bound texture object)
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
-
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST_MIPMAP_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-
-    stbi_set_flip_vertically_on_load(true);
-
-    int width1, height1, nrChannels1;
-    unsigned char *data1 = stbi_load(RESOURCES_PATH"mario_cube.png", &width1, &height1, &nrChannels1, 0);
-
-    if (data1) {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, width1, height1, 0, GL_RGBA, GL_UNSIGNED_BYTE, data1);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else {
-        cout << "Failed to load texture" << endl;
-    }
-    stbi_image_free(data1);
-
-    glBindTexture(GL_TEXTURE_2D, texture2);
-
-    int width2, height2, nrChannels2;
-    unsigned char *data2 = stbi_load(RESOURCES_PATH"wall.jpg", &width2, &height2, &nrChannels2, 0);
-    if (data2)
-    {
-        glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, width2, height2, 0, GL_RGB, GL_UNSIGNED_BYTE, data2);
-        glGenerateMipmap(GL_TEXTURE_2D);
-    }
-    else {
-        cout << "Failed to load texture" << endl;
-    }
-    stbi_image_free(data2);
+    Texture texture1(RESOURCES_PATH"mario_cube.png", GL_LINEAR, GL_REPEAT);
+    Texture texture2(RESOURCES_PATH"wall.jpg", GL_LINEAR, GL_REPEAT);
 
 #pragma endregion
 
@@ -154,26 +115,26 @@ int main()
 
         processInput(window);
 
-        glfwSwapBuffers(window);
-        glfwPollEvents();
-
         glClearColor(0.2f, 0.3f, 0.3f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
 
         objectShader.use();
+
+        texture1.bind(0);
+
         objectShader.setInt("texture1", 0);
+
+        texture2.bind(1);
+
         objectShader.setInt("texture2", 1);
-
-        glActiveTexture(GL_TEXTURE0); // activate the texture unit first before binding texture
-        glBindTexture(GL_TEXTURE_2D, texture1);
-
-        glActiveTexture(GL_TEXTURE1);
-        glBindTexture(GL_TEXTURE_2D, texture2);
 
         glBindVertexArray(VAO);
         glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, nullptr);
 
         glBindVertexArray(0);
+
+        glfwSwapBuffers(window);
+        glfwPollEvents();
     }
 
     glfwTerminate();
