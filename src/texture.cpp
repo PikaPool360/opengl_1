@@ -29,3 +29,12 @@ Texture::Texture(char path, GLint filter, GLint wrap) {
     }
     stbi_image_free(data);
 }
+
+void Texture::bind(int slot) const {
+    glActiveTexture(GL_TEXTURE0 + slot); // activate the texture unit first before binding texture
+    glBindTexture(GL_TEXTURE_2D, ID);
+}
+
+void Texture::unbind() {
+    glBindTexture(GL_TEXTURE_2D, 0);
+}

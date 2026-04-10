@@ -8,6 +8,6 @@ class Texture {
 
     Texture(char path, GLint filter, GLint wrap);
 
-    void bind(int slot);
-    void unbind();
+    void bind(int slot) const;
+    static void unbind();
 };
