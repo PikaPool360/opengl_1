@@ -18,7 +18,7 @@ Texture::Texture(const char* path, GLenum filter, GLenum wrap) {
     stbi_set_flip_vertically_on_load(true);
 
     int width, height, nrChannels;
-    unsigned char *data = stbi_load(path, &width, &height, &nrChannels, 0);
+    unsigned char *data = stbi_load(path, &width, &height, &nrChannels, 4);
 
     if (!data){
         cout << "Failed to load texture" << endl;
